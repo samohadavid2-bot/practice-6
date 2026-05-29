@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: rgb(233, 233, 233);
+            margin: 20px; 
+            display: grid;
+            justify-content: center; /* מרכז את המחשבון כולו למרכז המסך */
+        }
+
+        /* קופסת המחשבון הראשית - נותנת לו גבולות של מחשבון אמיתי */
+        .calculator {
+            background-color: rgb(215, 215, 215);
+            padding: 20px;
+            border-radius: 20px;
+            width: 400px; /* רוחב קבוע למחשבון */
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+        }
+
+        /* מסך התצוגה של המחשבון */
+        .screen {
+            background-color: rgb(255, 255, 255);
+            height: 80px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: grid;
+            align-content: center; /* ממרכז אנכית */
+            justify-content: end;  /* מצמיד את המספרים לימין כמו במחשבון */
+            padding-right: 20px;
+            font-size: 32px;
+            color: #333;
+        }
+
+        /* אזור הכפתורים הראשי */
+        .n {
+            display: grid;
+            grid-template-columns: 1fr 90px; /* אזור מספרים רחב ואזור אופרטורים קבוע */
+            gap: 15px;
+        }
+
+        /* רשת המספרים */
+        .numbers {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* רשת האופרטורים */
+        .operator {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        /* עיצוב כללי לכפתור - שימוש ב-Grid למִרְכּוּז במקום Flex */
+        .num, .op, .num0 {
+            background-color: rgb(255, 255, 255);
+            height: 80px;
+            display: grid;
+            place-items: center; /* ממרכז את הטקסט בדיוק באמצע הריבוע (אופקית ואנכית) */
+            font-size: 24px;
+            border-radius: 12px;
+            transition: 0.3s;
+            user-select: none;
+        }
+
+        /* התנהגות כפתור השווה */
+        .equal {
+            background-color: rgb(255, 140, 0); /* צבע כתום מובלט לשווה */
+            color: white;
+        }
+
+        .equal:hover {
+            background-color: rgb(220, 120, 0) !important;
+        }
+
+        /* כפתור ה-0 נמתח על פני 3 עמודות של המספרים */
+        .num0 {
+            grid-column: span 3;
+        }
+
+        /* אפקט מעבר עכבר */
+        .num:hover, .op:hover, .num0:hover {
+            background-color: rgb(220, 220, 220);
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+        
+        <div class="screen">0</div>
+
+        <div class="n">
+
+            <div class="numbers">
+                <div class="num">1</div>
+                <div class="num">2</div>
+                <div class="num">3</div>
+                <div class="num">4</div>
+                <div class="num">5</div>
+                <div class="num">6</div>
+                <div class="num">7</div>
+                <div class="num">8</div>
+                <div class="num">9</div>
+                <div class="num0">0</div>
+            </div>
+
+            <div class="operator">
+                <div class="op">+</div>
+                <div class="op">-</div>
+                <div class="op">*</div>
+                <div class="op">/</div>
+                <div class="op equal">=</div> </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
